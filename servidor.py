@@ -1,4 +1,5 @@
-# servidor_rpc.py
+# servidor.py
+
 from xmlrpc.server import SimpleXMLRPCServer
 from tabuleiro import HalmaGame # Usa o mesmo tabuleiro.py
 import argparse
@@ -10,7 +11,7 @@ class HalmaServerLogic:
         self.jogo = HalmaGame()
         self.jogadores = []
         self.chat_messages = []
-        # Contador de estado para o cliente saber se algo mudou
+        # Contador de estado para mostrar se algo mudou
         self.estado_id = 0
         print("[INFO] Instância do jogo e lógica do servidor iniciadas.")
 
@@ -62,13 +63,13 @@ class HalmaServerLogic:
         return len(self.chat_messages) - 1
         
     def get_novas_mensagens_chat(self, ultimo_id_conhecido):
-        """Cliente chama para pegar apenas as mensagens que ele ainda não viu."""
+        """Chama para pegar apenas as mensagens ainda não vistas."""
         if ultimo_id_conhecido < len(self.chat_messages) - 1:
             return self.chat_messages[ultimo_id_conhecido + 1:]
         return []
 
     def desistir(self, player_id):
-        """Cliente chama para desistir."""
+        """Chama para desistir."""
 
         if len(self.jogadores) < 2:
             return False

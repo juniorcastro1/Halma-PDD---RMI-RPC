@@ -1,4 +1,5 @@
-# jogador_rpc.py
+# jogador.py
+
 import xmlrpc.client
 import threading
 import time
