@@ -18,7 +18,7 @@ class HalmaServerLogic:
     def registrar_jogador(self):
         """Chamado por um cliente para entrar no jogo."""
         if len(self.jogadores) >= 2:
-            return 0  # Retorna 0 como ID de erro (sala cheia)
+            return 0  # Retorna 0 para indicar sala cheia
         
         player_id = len(self.jogadores) + 1
         self.jogadores.append(player_id)
@@ -95,7 +95,7 @@ class HalmaServerLogic:
         return True
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Inicia o servidor RMI/RPC do jogo Halma.")
+    parser = argparse.ArgumentParser(description="Inicia o servidor RPC do jogo.")
     
     parser.add_argument('--host', 
                         default='0.0.0.0', 

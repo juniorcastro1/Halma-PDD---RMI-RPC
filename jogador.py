@@ -6,9 +6,8 @@ import time
 import tkinter as tk
 from tkinter import simpledialog, scrolledtext, messagebox
 from PIL import Image, ImageTk
-import argparse # <-- Importa argparse
+import argparse
 
-# Constantes do tabuleiro (mesmas de antes)
 BOARD_SIZE = 10
 CELL_SIZE = 40
 P1_INITIAL_POSITIONS = [
@@ -124,7 +123,7 @@ class HalmaClient:
         self.status_label.config(text=message, fg=color)
     
     def loop_de_atualizacao(self):
-        """Thread que pergunta ao servidor por atualizações (Polling)."""
+        """Thread que pergunta ao servidor por atualizações."""
         while self.jogo_ativo:
             try:
                 # Pede o estado do jogo
@@ -263,7 +262,7 @@ class HalmaClient:
                         self._find_jumps_recursive((dest_r, dest_c), all_moves, new_path)
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Inicia o cliente RMI/RPC do jogo Halma.")
+    parser = argparse.ArgumentParser(description="Inicia o cliente RPC do jogo.")
     
     parser.add_argument('--host', 
                         default='127.0.0.1', 
