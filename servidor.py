@@ -1,8 +1,7 @@
 # servidor.py
 
 from xmlrpc.server import SimpleXMLRPCServer
-from tabuleiro import HalmaGame # Usa o mesmo tabuleiro.py
-import argparse
+from tabuleiro import HalmaGame
 import time
 import threading
 
@@ -16,7 +15,7 @@ class HalmaServerLogic:
         print("[INFO] Instância do jogo e lógica do servidor iniciadas.")
 
     def registrar_jogador(self):
-        """Chamado por um cliente para entrar no jogo."""
+        """Chamado por um jogador para entrar no jogo."""
         if len(self.jogadores) >= 2:
             return 0  # Retorna 0 para indicar sala cheia
         
@@ -31,7 +30,7 @@ class HalmaServerLogic:
         return player_id
 
     def fazer_jogada(self, player_id, from_pos, to_pos):
-        """Cliente chama esta função para tentar mover uma peça."""
+        """Jogador chama esta função para tentar mover uma peça."""
 
         if len(self.jogadores) < 2:
             return False
@@ -44,8 +43,7 @@ class HalmaServerLogic:
 
     def get_estado_do_jogo(self):
         """
-        Cliente chama esta função (em loop) para pegar o estado completo do jogo.
-        Isso é o coração da arquitetura de polling (sondagem).
+        Jogador chama esta função (em loop) para pegar o estado completo do jogo.
         """
         return {
             "board": self.jogo.get_board(),
@@ -56,7 +54,7 @@ class HalmaServerLogic:
         }
         
     def enviar_chat(self, player_id, mensagem):
-        """Cliente chama para enviar uma mensagem de chat."""
+        """Jogador chama para enviar uma mensagem de chat."""
         print(f"[CHAT] Jogador {player_id}: {mensagem}")
         self.chat_messages.append(f"Jogador {player_id}: {mensagem}")
         # Retorna o ID da última mensagem (o índice dela)
@@ -112,7 +110,7 @@ if __name__ == "__main__":
     try:
         with SimpleXMLRPCServer((args.host, args.port), allow_none=True) as server:
             server.register_instance(HalmaServerLogic())
-            print(f"[ESCUTANDO] Servidor RMI/RPC pronto em {args.host}:{args.port}...")
+            print(f"Servidor pronto em {args.host}:{args.port}...")
             
             # Verifica se o jogo acabou para reiniciar
             def game_reset_loop():

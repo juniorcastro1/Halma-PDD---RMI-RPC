@@ -56,8 +56,6 @@ class HalmaClient:
         self.update_thread = threading.Thread(target=self.loop_de_atualizacao, daemon=True)
         self.update_thread.start()
 
-    # --- Funções de UI (carrega_imagens, _setup_ui, dispor_pecas, draw_board, set_status) ---
-    # (Elas são idênticas ao código que você já tem, exceto por `dispor_pecas` renomeado)
     
     def carrega_imagens(self):
         """Carrega as imagens das peças"""
@@ -175,7 +173,7 @@ class HalmaClient:
         if self.selected_piece and clicked_pos in self.possible_moves:
             from_pos = self.selected_piece
             
-            # --- CHAMADA RPC PARA O SERVIDOR ---
+            # Chamada RPC
             try:
                 # Chama a função remota como se fosse local
                 sucesso, mensagem = self.servidor.fazer_jogada(self.player_id, from_pos, clicked_pos)
@@ -262,15 +260,15 @@ class HalmaClient:
                         self._find_jumps_recursive((dest_r, dest_c), all_moves, new_path)
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Inicia o cliente RPC do jogo.")
+    parser = argparse.ArgumentParser(description="Inicia o client RPC do jogo.")
     
     parser.add_argument('--host', 
-                        default='127.0.0.1', 
+                        default='127.0.0.1', # padrão
                         help='Endereço de HOST do servidor para conectar (padrão: 127.0.0.1).')
     
     parser.add_argument('--port', 
                         type=int, 
-                        default=8000, # Porta padrão para RPC
+                        default=8000, # padrão
                         help='Número da PORTA do servidor para conectar (padrão: 8000).')
     
     args = parser.parse_args()
